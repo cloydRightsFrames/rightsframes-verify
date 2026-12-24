@@ -3,15 +3,15 @@
   "entries": 10,
   "anchors": 4,
   "pins": [
-    "1:d19974b2bf2c187de0a2ab1f04e1d944b0ebff987e67bc9ee31673e353b456b2",
-    "2:9af890e1b4a6c6feb85cd373d72ef0d87f5340fc3a17d6ceae9fe5e73cedfafb",
-    "3:b43bda945d4aa8dca7e5a846391776b72d34bf6bc38e4a43073d03f8100c1d29",
-    "4:9fc303355828fe1263d4cf4ed19616f9fdf90bc2d52b7d4b6aabfe910e5ed53e"
+    "1:b4f227b27e9371d473d934f62e036c7d85bcb1e86e5b8fcc787f6e6d60018144",
+    "2:3a85a9acceb5690ad97734fba8c70c804db97f5c5868cf5429c652c0015b7730",
+    "3:cadbf04990ee4436366af282fa3b624f0d83e490b14af128c54d01ab09ad120d",
+    "4:a904ffbb1d732879e7158f8bc2fee29e228d05d3fa498dbd73880ad4b444455f"
   ],
-  "key_id": "ed25519:d26d542a107755544cdfbbbcc76afa6c11b5c3db6d18509e371f200b95dda95f",
-  "pq_key_id": "mldsa65:854c7fb67b460b42d7fac8205f809af8c00dd4a08803620d515b9bbf0f29fcdf",
+  "key_id": "ed25519:eb98c70780197e161e5c59e94da5334bbf4565cf147f889107f3990cbecf49d2",
+  "pq_key_id": "mldsa65:87b982c5b9eb99a3aa9ed6e211d2b02e121c50b4fd933e5dfee61c3f02793813",
   "slh_key_id": null,
-  "witness_vkey": "witness.example/w1+d19acfcb+BA5hTUusD9usklbF4I3127L/XTCPBBJ2DYVVF6bx7otj",
+  "witness_vkey": "witness.example/w1+84faa601+BGMOZswnn+e4Y6yz4ptOhkJYVitFpp2BxKpsMjXA+m18",
   "witness_name": "witness.example/w1",
   "witnessed_through_anchor": 3,
   "receipt_entry_id": 2,

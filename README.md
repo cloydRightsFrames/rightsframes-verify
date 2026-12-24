@@ -30,10 +30,10 @@ Python 3.11 or newer.
 ## Use
 
 ```
-rightsframes-verify bundle.zip --pin-anchor 4:528b19be...   # an evidence bundle
-rightsframes-verify receipt.json --receipt --pin-anchor 4:528b19be...
-rightsframes-verify proof.json --consistency --pin-anchor 1:cfa5d3b1...
-rightsframes-verify bundle.zip --witness 'witness.example/w1+034d5555+BBqD...'
+rightsframes-verify bundle.zip --pin-anchor 4:5f3b5a5a...   # an evidence bundle
+rightsframes-verify receipt.json --receipt --pin-anchor 4:5f3b5a5a...
+rightsframes-verify proof.json --consistency --pin-anchor 1:adff9a7d...
+rightsframes-verify bundle.zip --witness 'witness.example/w1+011943bb+BETV...'
 ```
 
 `python -m rightsframes_verify` works the same way. `--json` prints one JSON report;
@@ -101,7 +101,7 @@ and carry build provenance. To check a downloaded file came from this repository
 release workflow:
 
 ```
-gh attestation verify rightsframes_verify-0.1.0-py3-none-any.whl --repo cloydRightsFrames/rightsframes-verify
+gh attestation verify rightsframes_verify-0.2.0-py3-none-any.whl --repo cloydRightsFrames/rightsframes-verify
 ```
 
 Each GitHub release also lists the SHA-256 of every file.

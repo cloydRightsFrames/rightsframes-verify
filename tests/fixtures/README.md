@@ -14,12 +14,14 @@ ML-DSA-87 + SLH-DSA-SHA2-256s). Each holds:
 | `consistency.json` | Append-only proof from anchor 1 to anchor 4 |
 | `expected.json` | The anchor pins, key ids and witness key the tests check against |
 
-They were made by `generate.py`, run in a RightsFrames-Termux checkout at commit
-`b2a06575ad30`:
+They were made by `generate.py`, run in a RightsFrames-Termux checkout at v0.7.0 that gives the
+witnessed log its new name, as the release after it does:
 
 ```
-RF_SIGNATURE_SUITE=v6 python /path/to/generate.py tests/fixtures/v6
-RF_SIGNATURE_SUITE=v5 python /path/to/generate.py tests/fixtures/v5
+sed -i "s|^ORIGIN_PREFIX = .*|ORIGIN_PREFIX = 'rightsframes.online/anchor-log/'|" \
+    core/rf_checkpoint.py verifier/rf_witness.py
+RF_SIGNATURE_SUITE=v6 python /path/to/generate.py /path/to/rightsframes-verify/tests/fixtures/v6
+RF_SIGNATURE_SUITE=v5 python /path/to/generate.py /path/to/rightsframes-verify/tests/fixtures/v5
 ```
 
 The keys are throwaway keys made for this and nothing else. A regenerated set has new
