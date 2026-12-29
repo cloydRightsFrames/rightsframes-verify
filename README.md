@@ -94,7 +94,8 @@ python -m pytest
 
 The tests run genuine evidence made by a RightsFrames node (`tests/fixtures/`), tamper with
 it the ways an attacker without the keys could, and feed the verifier hostile input. CI
-runs them on Linux, Windows and macOS with Python 3.11 to 3.14.
+runs them on Linux, Windows and macOS with Python 3.11 to 3.14. GitHub has had too few Macs since
+November 2026, so the run on macOS can come hours after the others.
 
 ## Verifying a release
 
