@@ -38,6 +38,13 @@ def test_the_version_is_stated_once_and_agrees():
         'CHANGELOG.md has no section for this version'
 
 
+def test_the_readme_installs_and_checks_this_version():
+    readme = (ROOT / 'README.md').read_text(encoding='utf-8')
+    wheel = f'rightsframes_verify-{PROJECT["version"]}-py3-none-any.whl'
+    assert f'/releases/download/v{PROJECT["version"]}/{wheel}\n' in readme
+    assert f'gh attestation verify {wheel} ' in readme
+
+
 def test_every_third_party_import_is_a_declared_dependency():
     imported: set[str] = set()
     for path in PACKAGE.glob('*.py'):

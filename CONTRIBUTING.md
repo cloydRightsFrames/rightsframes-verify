@@ -37,7 +37,11 @@ the rest of the repository.
 
 ## Releases
 
-The maintainer sets the version in `pyproject.toml`, `rightsframes_verify/__init__.py` and
-`CHANGELOG.md`, merges that, and pushes a `vX.Y.Z` tag on `main`. The release workflow
-checks the tag matches, runs the tests, builds the sdist and wheel, attests their
-provenance, publishes them to PyPI and creates the GitHub release.
+The maintainer sets the version in `pyproject.toml`, `rightsframes_verify/__init__.py`,
+`README.md` and `CHANGELOG.md`, merges that, and pushes a `vX.Y.Z` tag on `main`. The release
+workflow checks the tag matches, runs the tests, builds the sdist and wheel, attests their
+provenance and creates the GitHub release with them.
+
+It publishes them to PyPI too once the repository variable `PUBLISH_TO_PYPI` is `true`. Before
+that, PyPI has to know this repository as a trusted publisher of `rightsframes-verify`
+(workflow `release.yml`, environment `pypi`).

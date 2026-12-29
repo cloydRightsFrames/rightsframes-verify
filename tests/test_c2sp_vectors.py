@@ -6,6 +6,7 @@ shares nothing with this package. See tests/data/c2sp/README.md.
 """
 from __future__ import annotations
 
+import base64
 import json
 from pathlib import Path
 
@@ -61,3 +62,32 @@ def test_a_checkpoint_cosigned_in_go_verifies_and_a_changed_one_does_not():
     assert changed != note
     with pytest.raises(ValueError, match='does not match'):
         witness.verify_rightsframes_checkpoint(changed, VECTORS['leaves'], **keys)
+
+
+def test_a_log_has_one_name_so_witnesses_see_one_history():
+    # Signed by the log and cosigned by the witness, both valid: only the name decides.
+    # Up to 0.1.0 it began with rightsframes/. A node that could use either name could have
+    # witnesses cosign a different history under each.
+    log_key, witness_key = (Ed25519PrivateKey.from_private_bytes(bytes.fromhex(VECTORS[seed]))
+                            for seed in ('log_seed', 'witness_seed'))
+    size, name = VECTORS['checkpoint_size'], VECTORS['witness_name']
+    root = base64.b64encode(bytes.fromhex(VECTORS['roots'][size])).decode()
+
+    def cosigned(origin):
+        text = f'{origin}\n{size}\n{root}\n'.encode()
+        digest = witness.key_hash(origin, 0x01, _raw(VECTORS['log_seed']))
+        cosigner = witness.key_hash(name, 0x04, _raw(VECTORS['witness_seed']))
+        cosignature = witness.sign_cosignature(witness_key, 0x04, name, text, NOW - 60)
+        return (text + b'\n' + witness.signature_line(origin, digest, log_key.sign(text))
+                + witness.signature_line(name, cosigner, cosignature))
+
+    keys = {'log_public_raw': _raw(VECTORS['log_seed']),
+            'witnesses': [witness.parse_vkey(VECTORS['witness_vkey'])], 'quorum': 1, 'now': NOW}
+    genesis = VECTORS['leaves'][0]
+    assert VECTORS['origin'] == f'rightsframes.online/anchor-log/{genesis}'
+    report = witness.verify_rightsframes_checkpoint(cosigned(VECTORS['origin']), VECTORS['leaves'], **keys)
+    assert [cosigner['name'] for cosigner in report['cosigners']] == [name]
+    for other in (f'rightsframes/anchor-log/{genesis}', f'example.org/anchor-log/{genesis}',
+                  f'rightsframes.online/anchor-log/{VECTORS["leaves"][1]}'):
+        with pytest.raises(ValueError, match='another log'):
+            witness.verify_rightsframes_checkpoint(cosigned(other), VECTORS['leaves'], **keys)

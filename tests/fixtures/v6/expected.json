@@ -3,15 +3,15 @@
   "entries": 10,
   "anchors": 4,
   "pins": [
-    "1:cfa5d3b19ec6eb03abba239e26b50774174af7eee1ebe4ed3caa200febb4c582",
-    "2:ea8aa17444349d65d0cd4a07ca20472e76823bbe44ce403451a3e09345df2685",
-    "3:c6a3af36232b176b2675c55ccf8c7068b2f480dc76364c7270d13481640bfc12",
-    "4:528b19beea79778011187cba7bf08a8dbaf9d3aa89585e495ab1215a076ffcc7"
+    "1:adff9a7daa44f0c58c2094ded3f8dd50f92b1b7c87582b05e0dea6732f6094a5",
+    "2:d15186d8f4fe13da18e61983b4a34e6863058540e22b7b773e7f388df7eda6aa",
+    "3:5a7b96480e836deda53d5704d2effe76a80aec7aa3b7fd192e48a1a95597d185",
+    "4:5f3b5a5a928f537e9fbaa5f2412f236a7c3e05f32c4bd59791baaa95caaf410e"
   ],
-  "key_id": "ed25519:b732bd8ded05bb394aef9bd38f8d64872ccfff25151f87a3fbe41edf98ea772c",
-  "pq_key_id": "mldsa87:b86af2d45609d2bf98c6c2cb00096d673960c5e4e367040b1daa0b23a32ce677",
-  "slh_key_id": "slhdsa-sha2-256s:6710a21fe058c25954517cf845b8430f799c030d97ab5d406527f9e81598742d",
-  "witness_vkey": "witness.example/w1+034d5555+BBqDYuXBg0NAcU14z7Tbvbar3X30Gpmk7FgQ+1+uhRTS",
+  "key_id": "ed25519:f0f242a176f446a310600c9163454c18c329e828a032892a81232fb13ac421dc",
+  "pq_key_id": "mldsa87:416e0bb5dbdebd4e92c477024361ab239e7aabcb05c21f221999f3949f5aaaa0",
+  "slh_key_id": "slhdsa-sha2-256s:b5ae644f84a3538c60382336360f36a5a050fb453b20a36e5f64c534af1ec208",
+  "witness_vkey": "witness.example/w1+011943bb+BETVEqnvK3bVBa5VBa2MoP6CioDZoFAgu3uTql3Ubqu6",
   "witness_name": "witness.example/w1",
   "witnessed_through_anchor": 3,
   "receipt_entry_id": 2,

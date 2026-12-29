@@ -15,8 +15,10 @@ license, so anyone can read exactly what "verified" means.
 ## Install
 
 ```
-pip install rightsframes-verify
+pip install https://github.com/cloydRightsFrames/rightsframes-verify/releases/download/v0.2.0/rightsframes_verify-0.2.0-py3-none-any.whl
 ```
+
+The package is not on PyPI yet: if you find one with this name there, it is not this one.
 
 From a checkout, with every dependency checked against a pinned hash:
 
@@ -30,10 +32,10 @@ Python 3.11 or newer.
 ## Use
 
 ```
-rightsframes-verify bundle.zip --pin-anchor 4:528b19be...   # an evidence bundle
-rightsframes-verify receipt.json --receipt --pin-anchor 4:528b19be...
-rightsframes-verify proof.json --consistency --pin-anchor 1:cfa5d3b1...
-rightsframes-verify bundle.zip --witness 'witness.example/w1+034d5555+BBqD...'
+rightsframes-verify bundle.zip --pin-anchor 4:5f3b5a5a...   # an evidence bundle
+rightsframes-verify receipt.json --receipt --pin-anchor 4:5f3b5a5a...
+rightsframes-verify proof.json --consistency --pin-anchor 1:adff9a7d...
+rightsframes-verify bundle.zip --witness 'witness.example/w1+011943bb+BETV...'
 ```
 
 `python -m rightsframes_verify` works the same way. `--json` prints one JSON report;
@@ -96,12 +98,11 @@ runs them on Linux, Windows and macOS with Python 3.11 to 3.14.
 
 ## Verifying a release
 
-Releases are built in GitHub Actions from a tag, published to PyPI with trusted publishing,
-and carry build provenance. To check a downloaded file came from this repository's
-release workflow:
+Releases are built in GitHub Actions from a tag and carry build provenance. To check a
+downloaded file came from this repository's release workflow:
 
 ```
-gh attestation verify rightsframes_verify-0.1.0-py3-none-any.whl --repo cloydRightsFrames/rightsframes-verify
+gh attestation verify rightsframes_verify-0.2.0-py3-none-any.whl --repo cloydRightsFrames/rightsframes-verify
 ```
 
 Each GitHub release also lists the SHA-256 of every file.
