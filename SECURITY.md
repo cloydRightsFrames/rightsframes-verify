@@ -19,8 +19,8 @@ publish; 90 days is the default, sooner when a fix is out.
 
 ## Supported versions
 
-The newest release gets security fixes. Older releases do not; upgrade with
-`pip install --upgrade rightsframes-verify`.
+The newest release gets security fixes. Older releases do not; upgrade by installing the
+newest one, as the README shows.
 
 ## What is in scope
 

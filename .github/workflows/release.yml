@@ -1,8 +1,9 @@
 name: Release
 
 # A vX.Y.Z tag on main publishes that version: the tests run, the sdist and wheel are
-# built, their build provenance is attested, they go to PyPI by trusted publishing (no
-# token is stored anywhere), and the GitHub release is created with them.
+# built, their build provenance is attested, and the GitHub release is created with them.
+# They go to PyPI by trusted publishing (no token is stored anywhere) once the repository
+# variable PUBLISH_TO_PYPI is true; CONTRIBUTING.md says what PyPI needs first.
 
 on:
   push:
@@ -73,27 +74,9 @@ jobs:
           subject-path: dist/*
           show-summary: true
 
-  pypi:
-    name: Publish to PyPI
-    needs: attest
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    environment:
-      name: pypi
-      url: https://pypi.org/project/rightsframes-verify/
-    permissions:
-      id-token: write # PyPI trusted publishing: no stored token
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: dist
-      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-        with:
-          packages-dir: dist/
-
   github-release:
     name: GitHub release
-    needs: pypi
+    needs: attest
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -117,3 +100,22 @@ jobs:
           printf '\nSHA-256:\n```\n%s\n```\n' "$(cat release/SHA256SUMS)" >> notes.md
           gh release create "$TAG" release/dist/* release/SHA256SUMS --repo "$GITHUB_REPOSITORY" \
             --title "rightsframes-verify $version" --notes-file notes.md --verify-tag
+
+  pypi:
+    name: Publish to PyPI
+    needs: github-release
+    if: vars.PUBLISH_TO_PYPI == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/rightsframes-verify/
+    permissions:
+      id-token: write # PyPI trusted publishing: no stored token
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: dist/

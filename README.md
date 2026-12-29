@@ -15,8 +15,10 @@ license, so anyone can read exactly what "verified" means.
 ## Install
 
 ```
-pip install rightsframes-verify
+pip install https://github.com/cloydRightsFrames/rightsframes-verify/releases/download/v0.2.0/rightsframes_verify-0.2.0-py3-none-any.whl
 ```
+
+The package is not on PyPI yet: if you find one with this name there, it is not this one.
 
 From a checkout, with every dependency checked against a pinned hash:
 
@@ -96,9 +98,8 @@ runs them on Linux, Windows and macOS with Python 3.11 to 3.14.
 
 ## Verifying a release
 
-Releases are built in GitHub Actions from a tag, published to PyPI with trusted publishing,
-and carry build provenance. To check a downloaded file came from this repository's
-release workflow:
+Releases are built in GitHub Actions from a tag and carry build provenance. To check a
+downloaded file came from this repository's release workflow:
 
 ```
 gh attestation verify rightsframes_verify-0.2.0-py3-none-any.whl --repo cloydRightsFrames/rightsframes-verify

@@ -15,6 +15,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 - COSE receipts keep the name they have, `rightsframes/anchor-log/` and the hash: every one
   already signed carries it.
 
+### Fixed
+- The README and the security policy said to install the package from PyPI, where it is not yet.
+  They now name the wheel of the GitHub release, which no longer waits for PyPI.
+
 ### Upgrading
 - Evidence bundles without a witnessed checkpoint, receipts and append-only proofs verify as
   before.
@@ -24,8 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 ## [0.1.0]
 
 First release as a package of its own. The code is the independent verifier from
-RightsFrames (`verifier/` in RightsFrames-Termux), unchanged, now installable with
-`pip install rightsframes-verify`.
+RightsFrames (`verifier/` in RightsFrames-Termux), unchanged, now installable with pip.
 
 ### Added
 - The `rightsframes-verify` command and `python -m rightsframes_verify`: evidence bundles
