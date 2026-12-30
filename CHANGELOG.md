@@ -5,6 +5,32 @@ name the vulnerability and its identifier (CVE or GitHub advisory) when there is
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0]
+
+### Added
+- **The private part of an entry** (`rf.disclosure.v1`). An entry can commit to data that is not in
+  the evidence, by a salted digest in its payload (`private_sha256`), so that an operator can erase
+  personal data and the record still verifies. `--disclosure FILE` (repeatable, for bundles and
+  receipts) checks what the operator handed out: it must be what the entry committed to, and the
+  entry must be covered by what you hold. The JSON report lists those entries as
+  `disclosed_entries`. The specification has a command that does the same with `jq` and `sha256sum`.
+- `--max-member-gib` for bundles with a ledger of more than 16 GiB, or to allow less.
+
+### Changed
+- **A bundle of any size in little memory.** It is read line by line: 1,000,000 entries took 12.1
+  seconds and 31 MB on the machine where 0.2.0 took 14.6 seconds and 2,123 MB. The ledger and the
+  anchors may now have 16 GiB each, not 256 MiB, and an archive may be ZIP64. A line may have 2 MiB,
+  and every other member of a bundle 1 MiB.
+- Wrong options are reported before anything is read.
+
+### Security
+- An archive whose directory alone would fill the memory is refused before it is read, and only
+  stored and deflated members are unpacked.
+
+### Upgrading
+- Nothing to change: what 0.2.0 verified verifies, with the same trust level and exit code. A bundle
+  of a node after RightsFrames 0.8.0 can be larger than 0.2.0 accepts.
+
 ## [0.2.0]
 
 ### Changed

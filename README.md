@@ -15,7 +15,7 @@ license, so anyone can read exactly what "verified" means.
 ## Install
 
 ```
-pip install https://github.com/cloydRightsFrames/rightsframes-verify/releases/download/v0.2.0/rightsframes_verify-0.2.0-py3-none-any.whl
+pip install https://github.com/cloydRightsFrames/rightsframes-verify/releases/download/v0.3.0/rightsframes_verify-0.3.0-py3-none-any.whl
 ```
 
 The package is not on PyPI yet: if you find one with this name there, it is not this one.
@@ -36,6 +36,7 @@ rightsframes-verify bundle.zip --pin-anchor 4:5f3b5a5a...   # an evidence bundle
 rightsframes-verify receipt.json --receipt --pin-anchor 4:5f3b5a5a...
 rightsframes-verify proof.json --consistency --pin-anchor 1:adff9a7d...
 rightsframes-verify bundle.zip --witness 'witness.example/w1+011943bb+BETV...'
+rightsframes-verify receipt.json --receipt --disclosure disclosure.json --pin-anchor 4:5f3b5a5a...
 ```
 
 `python -m rightsframes_verify` works the same way. `--json` prints one JSON report;
@@ -46,6 +47,14 @@ control: one you saved earlier, one from a published record, one a third party k
 witness key (`--witness`) names a witness whose cosignature you trust. Without either, the
 verifier can only say the evidence is internally consistent, because anyone holding the
 operator's data and keys could have produced it.
+
+An entry can have a private part that is not in the evidence, only its salted digest
+(`private_sha256`). Whoever got that part from the operator checks it with `--disclosure`:
+it must be what the entry committed to.
+
+A bundle is read line by line, so a large one needs no more memory than a small one: one of
+1,000,000 entries took 12 seconds and 31 MB. Its ledger may have up to 16 GiB;
+`--max-member-gib` raises or lowers that.
 
 ## What the result means
 
@@ -63,6 +72,7 @@ never in a crash.
 ## What it checks
 
 - Every ledger entry's hash, recomputed from its content, and the hash chain linking them.
+- The private part of an entry against the digest in the entry (`--disclosure`).
 - Every anchor's Ed25519 signature, and its post-quantum signatures: ML-DSA-65 (suite v5),
   or ML-DSA-87 and SLH-DSA-SHA2-256s (suite v6). All of them must verify, and a move back
   to a weaker suite fails.
@@ -103,7 +113,7 @@ Releases are built in GitHub Actions from a tag and carry build provenance. To c
 downloaded file came from this repository's release workflow:
 
 ```
-gh attestation verify rightsframes_verify-0.2.0-py3-none-any.whl --repo cloydRightsFrames/rightsframes-verify
+gh attestation verify rightsframes_verify-0.3.0-py3-none-any.whl --repo cloydRightsFrames/rightsframes-verify
 ```
 
 Each GitHub release also lists the SHA-256 of every file.

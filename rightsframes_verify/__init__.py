@@ -6,4 +6,4 @@ The command is ``rightsframes-verify`` (or ``python -m rightsframes_verify``); t
 entry points are rf_verify.verify_bundle, verify_receipt and verify_consistency. Nothing
 here imports RightsFrames itself: only the standard library and ``cryptography``.
 """
-__version__ = '0.2.0'
+__version__ = '0.3.0'
