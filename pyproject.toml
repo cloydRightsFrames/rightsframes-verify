@@ -43,12 +43,18 @@ packages = ["rightsframes_verify"]
 include-package-data = false
 
 [tool.setuptools.package-data]
-rightsframes_verify = ["tsa-roots.pem"]
+rightsframes_verify = ["py.typed", "tsa-roots.pem"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-p no:cacheprovider"
+
+[tool.mypy]
+# The oldest Python that is supported.
+python_version = "3.11"
+files = ["rightsframes_verify"]
+strict = true
 
 [tool.ruff]
 line-length = 150

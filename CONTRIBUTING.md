@@ -7,12 +7,13 @@ go privately, as [SECURITY.md](SECURITY.md) describes.
 ## Changing the code
 
 1. Fork the repository and make your change on a branch.
-2. Run the tests and the linter:
+2. Run the tests, the linter and the type check:
 
    ```
-   pip install --require-hashes -r requirements/runtime.txt -r requirements/test.txt -r requirements/lint.txt
+   pip install --require-hashes -r requirements/runtime.txt -r requirements/test.txt -r requirements/lint.txt -r requirements/types.txt
    python -m pytest
    ruff check .
+   mypy
    ```
 
 3. Open a pull request saying what changes and why. CI runs the tests on Linux, Windows
@@ -29,7 +30,8 @@ go privately, as [SECURITY.md](SECURITY.md) describes.
   compile` (the command is in each file's header); edit the `.in` file and regenerate.
 - **Pinned actions.** Workflow steps use actions pinned to a full commit SHA, with
   least-privilege `permissions` and a `timeout-minutes`.
-- **Style.** `ruff check .` must pass (rules in `pyproject.toml`).
+- **Style and types.** `ruff check .` and `mypy` (in its strict mode) must pass; the settings of both
+  are in `pyproject.toml`.
 - **Release notes.** Add a line to `CHANGELOG.md` for anything a user would notice.
 
 By contributing you agree that your contribution is licensed under the MIT license, like

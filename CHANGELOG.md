@@ -22,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
   anchors may now have 16 GiB each, not 256 MiB, and an archive may be ZIP64. A line may have 2 MiB,
   and every other member of a bundle 1 MiB.
 - Wrong options are reported before anything is read.
+- The package carries its types (`py.typed`), checked with mypy in strict mode on every change.
 
 ### Security
 - An archive whose directory alone would fill the memory is refused before it is read, and only
