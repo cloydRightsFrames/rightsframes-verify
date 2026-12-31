@@ -10,7 +10,9 @@ updates:
       actions:
         patterns: ['*']
 
-  - package-ecosystem: pip
+  # The locks are made by uv for every system. `uv` updates them so; `pip` would leave out what
+  # only Windows or only some Pythons need.
+  - package-ecosystem: uv
     directory: /requirements
     schedule:
       interval: weekly

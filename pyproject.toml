@@ -55,6 +55,7 @@ addopts = "-p no:cacheprovider"
 python_version = "3.11"
 files = ["rightsframes_verify"]
 strict = true
+enable_error_code = ["possibly-undefined"]
 
 [tool.ruff]
 line-length = 150
