@@ -223,5 +223,6 @@ def test_the_command_in_the_specification_finds_the_same_digest(node, tmp_path):
     command = re.search(r'```bash\n(\{ printf .*?sha256sum)\n```', spec, re.S)
     assert command, 'the specification has lost its command'
     node.disclosure(tmp_path / 'disclosure.json', 2)
-    done = subprocess.run(['bash', '-c', command[1]], cwd=tmp_path, capture_output=True, text=True, timeout=30)
+    bash = shutil.which('bash')  # by its path: Windows would look for the name in its own folder first, and find WSL there
+    done = subprocess.run([bash, '-c', command[1]], cwd=tmp_path, capture_output=True, text=True, timeout=30)
     assert done.returncode == 0 and done.stdout.split()[0] == json.loads(node.entries[1]['payload'])['private_sha256']
