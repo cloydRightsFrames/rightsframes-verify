@@ -29,8 +29,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
   stored and deflated members are unpacked.
 
 ### Upgrading
-- Nothing to change: what 0.2.0 verified verifies, with the same trust level and exit code. A bundle
-  of a node after RightsFrames 0.8.0 can be larger than 0.2.0 accepts.
+- Nothing to change: what a node wrote and 0.2.0 verified verifies, with the same trust level and exit
+  code. Only an archive that no node writes is now refused: one with a line of more than 2 MiB, or with
+  more than 1 MiB in a small file, by what it holds or by what its directory says. A bundle of a node
+  after RightsFrames 0.8.0 can be larger than 0.2.0 accepts.
 
 ## [0.2.0]
 
